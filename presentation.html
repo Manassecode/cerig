@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <!-- Favicon : logo du site avec fond blanc dans l'onglet -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='45' r='28' fill='%230d2137'/%3E%3Cpath d='M28 65 L72 65 L68 78 L32 78 Z' fill='%232e7d32'/%3E%3Ctext x='50' y='52' font-size='32' text-anchor='middle' fill='%23ffffff' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+    <title>CERIG | Centre d'Études des Relations Internationales et de Géostratégie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #fcfcfc; overflow-x: hidden; color: #2c3e4e; }
+        :root {
+            --bleu-nuit: #0d2137;
+            --vert: #2e7d32;
+            --rouge: #b71c1c;
+            --gris-clair: #f8f9fa;
+            --blanc: #ffffff;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        /* top bar & navbar */
+        .top-translate-bar { background-color: var(--bleu-nuit); padding: 10px 0; color: white; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .translate-wrapper { display: flex; justify-content: flex-end; gap: 12px; }
+        .translate-btn { background: transparent; border: 1px solid rgba(255,255,255,0.3); padding: 6px 18px; border-radius: 30px; color: rgba(255,255,255,0.85); font-weight: 600; transition: var(--transition-smooth); cursor: pointer; font-size: 0.8rem; }
+        .translate-btn:hover, .translate-btn.active { background-color: var(--vert); border-color: var(--vert); color: white; transform: translateY(-1px); }
+        
+        /* Responsive: centrer les boutons de traduction sur petit écran */
+        @media (max-width: 576px) {
+            .translate-wrapper { justify-content: center; gap: 15px; }
+            .translate-btn { padding: 6px 16px; font-size: 0.75rem; }
+        }
+        
+        .navbar-custom { background-color: rgba(255,255,255,0.96) !important; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.04); padding: 0.8rem 1rem; }
+        .logo-wrapper { display: inline-flex; align-items: center; gap: 15px; }
+        .logo-img { height: 55px; width: auto; background: white; border-radius: 12px; padding: 4px; }
+        .site-name-text { font-weight: 800; font-size: 1.15rem; line-height: 1.3; color: var(--bleu-nuit); }
+        .site-name-text small { font-size: 0.75rem; font-weight: 600; display: block; color: var(--vert); }
+        .nav-link-custom { color: var(--bleu-nuit) !important; font-weight: 600; margin: 0 6px; padding: 8px 12px !important; position: relative; border-radius: 6px; transition: 0.2s; }
+        .nav-link-custom:hover { color: var(--vert) !important; background: rgba(46,125,50,0.05); }
+        .nav-link-custom::after { content: ''; position: absolute; width: 0%; height: 3px; bottom: 0; left: 50%; transform: translateX(-50%); background-color: var(--vert); transition: 0.3s; border-radius: 2px; }
+        .nav-link-custom:hover::after { width: 60%; }
+        /* Style pour l'élément actif (page courante) */
+        .nav-link-custom.active-link { color: var(--vert) !important; background: rgba(46,125,50,0.08); }
+        .nav-link-custom.active-link::after { width: 60%; background-color: var(--vert); }
+        
+        /* responsive navbar center - amélioré */
+        @media (max-width: 991.98px) {
+            .navbar-collapse { text-align: center; }
+            .navbar-nav { text-align: center; width: 100%; margin: 0 !important; }
+            .nav-item { display: block; width: 100%; text-align: center; }
+            .nav-link-custom { display: inline-block; margin: 5px auto; text-align: center; }
+            .nav-link-custom::after { left: 50%; transform: translateX(-50%); }
+        }
+        
+        /* banner unique */
+        .hero-single { position: relative; height: 70vh; min-height: 480px; overflow: hidden; }
+        .hero-single img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 0; }
+        .hero-single::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(13,33,55,0.8) 0%, rgba(13,33,55,0.3) 100%); z-index: 1; }
+        .hero-caption { position: absolute; bottom: 25%; left: 8%; right: 8%; text-align: center; color: white; z-index: 2; }
+        .hero-caption h1 { font-size: 3rem; font-weight: 800; text-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .hero-caption p { font-size: 1.3rem; max-width: 700px; margin: 15px auto; font-weight: 500; background: rgba(0,0,0,0.4); display: inline-block; padding: 8px 24px; border-radius: 40px; }
+        
+        /* section présentation professionnelle */
+        .presentation-section { padding: 5rem 0; background: var(--gris-clair); }
+        .pres-card { background: white; border-radius: 32px; padding: 2rem; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; height: 100%; border: 1px solid rgba(13,33,55,0.05); }
+        .pres-card:hover { transform: translateY(-6px); box-shadow: 0 28px 40px -16px rgba(0,0,0,0.12); }
+        .section-badge { display: inline-block; background: var(--vert); color: white; padding: 6px 18px; border-radius: 40px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.5px; }
+        .pres-title { font-size: 2rem; font-weight: 800; color: var(--bleu-nuit); margin-bottom: 1rem; position: relative; }
+        .pres-title i { color: var(--vert); margin-right: 10px; }
+        .coord-link { color: var(--vert); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--vert); transition: 0.2s; }
+        .coord-link:hover { color: var(--rouge); border-bottom-color: var(--rouge); }
+        .mission-list { list-style: none; padding-left: 0; }
+        .mission-list li { margin-bottom: 12px; display: flex; gap: 12px; align-items: baseline; }
+        .mission-list li i { color: var(--vert); font-size: 1.1rem; min-width: 24px; margin-top: 4px; }
+        .inscription-highlight { background: rgba(46,125,32,0.08); padding: 1rem 1.5rem; border-radius: 28px; border-left: 5px solid var(--vert); margin-top: 1.5rem; }
+        
+        /* Footer styles avec responsivité centrée */
+        .footer-cerig { background-color: var(--bleu-nuit); color: #cbd5e1; padding: 4rem 0 2rem; margin-top: 3rem; border-top: 5px solid var(--vert); }
+        .footer-logo-area { display: flex; align-items: center; gap: 15px; }
+        .footer-logo { background: white; padding: 6px; border-radius: 12px; width: 55px; }
+        .footer-site-title { font-weight: 700; font-size: 1.2rem; color: white; }
+        .footer h5 { position: relative; padding-bottom: 12px; display: inline-block; font-size: 1.1rem; }
+        .footer h5::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background-color: var(--vert); border-radius: 2px; }
+        .footer-list { list-style: none; padding-left: 0; }
+        .footer-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .footer-list li i { color: var(--vert); width: 22px; }
+        .footer a { color: #94a3b8; text-decoration: none; transition: 0.2s; }
+        .footer a:hover { color: white !important; transform: translateX(3px); }
+        
+        /* Social icons avec espacement correct */
+        .social-group { display: flex; gap: 15px; margin-top: 1rem; }
+        .social-icon { background: rgba(255,255,255,0.05); width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; color: white; text-decoration: none; }
+        .social-icon:hover { background: var(--vert); transform: translateY(-4px); color: white; }
+        
+        .copyright { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.8rem; margin-top: 2.5rem; text-align: center; font-size: 0.8rem; }
+        
+        /* Responsive footer centré amélioré */
+        @media (max-width: 991.98px) {
+            .footer-cerig .row > div { text-align: center; margin-bottom: 2rem; }
+            .footer-logo-area { justify-content: center; flex-direction: column; text-align: center; }
+            .footer h5::after { left: 50%; transform: translateX(-50%); width: 50px; }
+            .footer-list li { justify-content: center; }
+            .social-group { justify-content: center; }
+        }
+        
+        /* Autres responsivités */
+        @media (max-width: 991.98px) {
+            .pres-title { font-size: 1.6rem; text-align: center; }
+            .hero-caption h1 { font-size: 2.2rem; }
+            .hero-caption p { font-size: 1rem; }
+        }
+        @media (max-width: 576px) {
+            .pres-card { padding: 1.5rem; }
+            .hero-single { height: 55vh; }
+            .mission-list li { font-size: 0.9rem; }
+        }
+        
+        .btn-vert-custom { background-color: var(--vert); border: none; padding: 12px 28px; border-radius: 40px; font-weight: 600; color: white; transition: 0.2s; display: inline-block; text-decoration: none; }
+        .btn-vert-custom:hover { background-color: #1b5e20; transform: translateY(-2px); color: white; }
+        
+        /* Animation scroll reveal */
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<div id="mainContent">
+<div class="top-translate-bar container-fluid px-4">
+    <div class="translate-wrapper">
+        <button id="translateFrBtn" class="translate-btn active"><i class="fas fa-language me-1"></i> Français</button>
+        <button id="translateEnBtn" class="translate-btn"><i class="fas fa-globe me-1"></i> English</button>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+        <div class="logo-wrapper">
+            <img src="images/lo.png" alt="Logo CERIG" class="logo-img" id="mainLogo">
+            <div class="site-name-text" id="navSiteName">CENTRE D'ÉTUDES DES RELATIONS INTERNATIONALES ET DE GÉOSTRATÉGIE <small>CERIG · IRGC</small></div>
+        </div>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html" data-nav="accueil">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom active-link" href="presentation.html" data-nav="presentation">Présentation</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="program.html" data-nav="filiere">Filières & formations</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="career.html" data-nav="debouchés">Débouchés</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="admission.html" data-nav="admission">Conditions d'admission</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="gallery.html" data-nav="galerie">Galerie</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="contact.html" data-nav="contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="faq.html" data-nav="faq">FAQ</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- BANNER UNIQUE (image locale) -->
+<div class="hero-single">
+    <img src="images/6.jpg" alt="CERIG Campus et relations internationales">
+    <div class="hero-caption">
+        <h1 id="heroTitle">Excellence en Relations Internationales</h1>
+        <p id="heroSubtitle">Centre d'études stratégiques et de géopolitique</p>
+    </div>
+</div>
+
+<!-- SECTION PRÉSENTATION COMPLÈTE (CERIG) -->
+<section class="presentation-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge" id="presBadge">À propos du CERIG</span>
+            <h2 class="pres-title" id="presMainTitle"><i class="fas fa-university"></i> <span>Présentation du CERIG</span></h2>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="pres-card scroll-reveal">
+                    <h3 id="presSubtitle1" class="fw-bold" style="color: var(--bleu-nuit);"><i class="fas fa-flag-checkered me-2" style="color: var(--vert);"></i> Mission & Attributions</h3>
+                    <p id="presDesc1">Le Centre d’études des Relations Internationales et de Géostratégie (CERIG) est un Établissement Privé à caractère scientifique, technique et culturel chargé de l'enseignement supérieur, de la formation professionnelle spécialisée et de la recherche. Doté de la personnalité morale et de l'autonomie administrative et financière conformément aux textes en vigueur en République du Bénin, il est placé sous la tutelle du Ministère en charge de l'Enseignement Supérieur.</p>
+                    
+                    <h4 class="mt-4 fw-semibold" style="color: var(--rouge);"><i class="fas fa-chalkboard-user me-2"></i> <span id="attrTitle">Nos attributions principales</span></h4>
+                    <ul class="mission-list mt-3" id="missionsList">
+                        <li><i class="fas fa-graduation-cap"></i> <span>Assure la formation initiale et continue, confère grades et diplômes (Licence, Master).</span></li>
+                        <li><i class="fas fa-globe-africa"></i> <span>Recrute des cadres d’excellence africains ou étrangers pour une insertion réussie.</span></li>
+                        <li><i class="fas fa-hand-peace"></i> <span>Forme aux pratiques de la Fonction publique internationale (système onusien) et sécurité.</span></li>
+                        <li><i class="fas fa-shield-haltered"></i> <span>Enseigne le contenu du CTITF/UNCCT/UNCCT ainsi que la prévention contre l'extrémisme violent.</span></li>
+                        <li><i class="fas fa-book"></i> <span>Contribue à la recherche scientifique via la Revue du CERIG.</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="pres-card scroll-reveal">
+                    <h3 id="presSubtitle2" class="fw-bold" style="color: var(--bleu-nuit);"><i class="fas fa-map-pin me-2" style="color: var(--vert);"></i> Statut & Coordonnées</h3>
+                    <p id="statusText">Le CERIG est sous la tutelle du Ministère de l'Enseignement Supérieur et de la Recherche Scientifique. Il opère au troisième degré (Licence et Master) et intègre pleinement le numérique grâce à sa salle dédiée.</p>
+                    <div class="mt-3 p-3" style="background: #f0f4f9; border-radius: 24px;">
+                        <p><i class="fas fa-building" style="color: var(--vert);"></i> <strong id="siègeLabel">Siège social :</strong> <span id="adresseText">Agbato, Akpakpa, 3ème Arrondissement de Cotonou, Département du Littoral</span><br>
+                        <i class="fas fa-map-marker-alt" style="color: var(--vert);"></i> <strong id="geoCoordsLabel">Coordonnées géographiques :</strong> 
+                        <a href="https://www.google.com/maps/search/?api=1&query=9CQR+PJ6+Cotonou" target="_blank" class="coord-link" id="coordLink"><span id="clickToMapText">Cliquez pour voir sur Google Maps</span></a></p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Tél :</strong> <a href="tel:+2290195796919" class="coord-link">+229 0195796919</a><br>
+                        <i class="fas fa-envelope"></i> <strong>Email :</strong> <a href="mailto:peaceresearch4@yahoo.fr" class="coord-link">peaceresearch4@yahoo.fr</a></p>
+                    </div>
+                    <div class="inscription-highlight">
+                        <i class="fas fa-user-check" style="color: var(--vert); font-size: 1.4rem; margin-right: 10px;"></i>
+                        <span id="inscriptionText"><strong id="studentStatusLabel">Qualité d’étudiant :</strong> Inscription libre sans distinction de nationalité, race, sexe ou religion. Tout étudiant immatriculé bénéficie de droits et devoirs. Pour s'inscrire, rendez-vous au secrétariat à Agbato.</span>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="fw-bold" style="color: var(--bleu-nuit);"><i class="fas fa-door-open"></i> <span id="admissionMention">Modalités d'admission</span></h5>
+                        <p id="admissionDetails"><strong>Cycle 1 (Licence) :</strong> Baccalauréat ou équivalent.<br>
+                        <strong>Cycle 2 (Master) :</strong> Titulaire d’une Licence, Maîtrise ou diplôme équivalent (étude de dossier ou test interne). Possibilité de sponsoring.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="pres-card text-center scroll-reveal">
+                    <i class="fas fa-chalkboard" style="font-size: 2rem; color: var(--vert);"></i>
+                    <h4 id="engagementTitle" class="mt-3">Engagement numérique et responsabilités</h4>
+                    <p id="engagementText">Les formateurs du CERIG se consacrent à l’enseignement, à la recherche et aux services communautaires. Ils participent activement à la vie de l’établissement : surveillance, jurys, corrections, et soutenances. Le Centre dispose d’une salle numérique dédiée à la formation des apprenants, garantissant une intégration aux défis de la mondialisation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-cerig footer">
+    <div class="container">
+        <div class="row g-4 text-start justify-content-between">
+            <div class="col-lg-5 col-md-12 mb-4 mb-lg-0">
+                <div class="footer-logo-area">
+                    <img src="images/lo.png" alt="Logo CERIG" class="footer-logo">
+                    <div><div class="footer-site-title" id="footerSiteTitle">CENTRE D'ÉTUDES DES RELATIONS INTERNATIONALES ET DE GÉOSTRATÉGIE</div><small class="text-white-50">CERIG · IRGC</small></div>
+                </div>
+                <p class="mt-3" style="font-size:0.9rem;" id="footerDesc">Expertise en paix, sécurité et intelligence géopolitique. Partenaire officiel du POTI & KAIPTC.</p>
+                <div class="social-group"><a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a><a href="#" class="social-icon"><i class="fab fa-twitter"></i></a><a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a></div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="fw-bold text-white mb-4" id="footerCol1Title">Coordonnées officielles</h5>
+                <ul class="footer-list">
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+2290195796919" style="color:#94a3b8;">+229 0195796919</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:peaceresearch4@yahoo.fr">peaceresearch4@yahoo.fr</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <a href="https://www.google.com/maps/search/?api=1&query=Agbato+Cotonou+Bénin" target="_blank" style="color:#94a3b8;">Agbato, Cotonou, Bénin</a></li>
+                    <li><i class="fas fa-globe"></i> <a href="https://www.peaceresearches.org" target="_blank">www.peaceresearches.org</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="fw-bold text-white mb-4" id="footerCol2Title">FAQ & SEO</h5>
+                <ul class="footer-list"><li><a href="faq.html" id="faqLink1">Comment postuler ?</a></li><li><a href="faq.html" id="faqLink2">Certificats reconnus ?</a></li><li><a href="faq.html" id="faqLink3">Cours en ligne gratuits ?</a></li><li><a href="admission.html" id="faqLink4">Conditions d'admission</a></li></ul>
+                <div class="mt-3 small text-muted" id="footerSeo"><i class="fas fa-chart-simple me-1"></i> SEO : CERIG, relations internationales Bénin, géostratégie Cotonou</div>
+            </div>
+        </div>
+        <div class="copyright text-center"><p class="mb-0" id="footerCopyright">&copy; 2026 CERIG - Tous droits réservés.</p></div>
+    </div>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Dictionnaire complet FR/EN (incluant la présentation détaillée avec les éléments ajoutés)
+    const dictionary = {
+        fr: {
+            nav: { accueil: "Accueil", presentation: "Présentation", filiere: "Filières & formations", debouchés: "Débouchés", admission: "Admission", galerie: "Galerie", contact: "Contact", faq: "FAQ" },
+            navSiteName: "CENTRE D'ÉTUDES DES RELATIONS INTERNATIONALES ET DE GÉOSTRATÉGIE <small>CERIG · IRGC</small>",
+            heroTitle: "Excellence en Relations Internationales", heroSubtitle: "Centre d'études stratégiques et de géopolitique",
+            presBadge: "À propos du CERIG", presMainTitle: "Présentation du CERIG", presSubtitle1: "Mission & Attributions",
+            presDesc1: "Le Centre d’études des Relations Internationales et de Géostratégie (CERIG) est un Établissement Privé à caractère scientifique, technique et culturel chargé de l'enseignement supérieur, de la formation professionnelle spécialisée et de la recherche. Doté de la personnalité morale et de l'autonomie administrative et financière conformément aux textes en vigueur en République du Bénin, il est placé sous la tutelle du Ministère en charge de l'Enseignement Supérieur.",
+            attrTitle: "Nos attributions principales",
+            missions: [
+                "Assure la formation initiale et continue, confère grades et diplômes (Licence, Master).",
+                "Recrute des cadres d’excellence africains ou étrangers pour une insertion réussie.",
+                "Forme aux pratiques de la Fonction publique internationale (système onusien) et sécurité.",
+                "Enseigne le contenu du CTITF/UNCCT ainsi que la prévention contre l'extrémisme violent.",
+                "Contribue à la recherche scientifique via la Revue du CERIG."
+            ],
+            presSubtitle2: "Statut & Coordonnées", statusText: "Le CERIG est sous la tutelle du Ministère de l'Enseignement Supérieur et de la Recherche Scientifique. Il opère au troisième degré (Licence et Master) et intègre pleinement le numérique grâce à sa salle dédiée.",
+            siègeLabel: "Siège social :", adresseText: "Agbato, Akpakpa, 3ème Arrondissement de Cotonou, Département du Littoral",
+            geoCoordsLabel: "Coordonnées géographiques :",
+            clickToMapText: "Cliquez pour voir sur Google Maps",
+            studentStatusLabel: "Qualité d’étudiant :",
+            inscriptionText: "Inscription libre sans distinction de nationalité, race, sexe ou religion. Tout étudiant immatriculé bénéficie de droits et devoirs. Pour s'inscrire, rendez-vous au secrétariat à Agbato.",
+            admissionMention: "Modalités d'admission", admissionDetails: "Cycle 1 (Licence) : Baccalauréat ou équivalent.\nCycle 2 (Master) : Titulaire d’une Licence, Maîtrise ou diplôme équivalent (étude de dossier ou test interne). Possibilité de sponsoring.",
+            engagementTitle: "Engagement numérique et responsabilités", engagementText: "Les formateurs du CERIG se consacrent à l’enseignement, à la recherche et aux services communautaires. Ils participent activement à la vie de l’établissement : surveillance, jurys, corrections, et soutenances. Le Centre dispose d’une salle numérique dédiée à la formation des apprenants, garantissant une intégration aux défis de la mondialisation.",
+            footerSiteTitle: "CENTRE D'ÉTUDES DES RELATIONS INTERNATIONALES ET DE GÉOSTRATÉGIE", footerDesc: "Expertise en paix, sécurité et intelligence géopolitique. Partenaire officiel du POTI & KAIPTC.",
+            footerCol1Title: "Coordonnées officielles", footerCol2Title: "FAQ & SEO", faqLink1: "Comment postuler ?", faqLink2: "Certificats reconnus ?", faqLink3: "Cours en ligne gratuits ?", faqLink4: "Conditions d'admission", footerSeo: "<i class='fas fa-chart-simple me-1'></i> SEO : CERIG, relations internationales Bénin, géostratégie Cotonou", footerCopyright: "&copy; 2026 CERIG - Tous droits réservés."
+        },
+        en: {
+            nav: { accueil: "Home", presentation: "Overview", filiere: "Programs & Training", debouchés: "Career Paths", admission: "Admission", galerie: "Gallery", contact: "Contact", faq: "FAQ" },
+            navSiteName: "INTERNATIONAL RELATIONS AND GEOSTRATEGY CENTER <small>CERIG · IRGC</small>",
+            heroTitle: "Excellence in International Relations", heroSubtitle: "Center for Strategic Studies and Geopolitics",
+            presBadge: "About CERIG", presMainTitle: "CERIG Presentation", presSubtitle1: "Mission & Responsibilities",
+            presDesc1: "The Center for International Relations and Geostrategy Studies (CERIG) is a private scientific, technical, and cultural institution for higher education, specialized professional training, and research. It enjoys legal personality and administrative/financial autonomy under Beninese law, under the supervision of the Ministry of Higher Education.",
+            attrTitle: "Our main attributions",
+            missions: [
+                "Provides initial and continuing education, awards degrees (Bachelor's, Master's).",
+                "Recruits African or international talents to ensure successful digital-age integration.",
+                "Trains in international civil service practices (UN system) and security.",
+                "Teaches CTITF/UNCCT content and prevention against violent extremism.",
+                "Contributes to scientific research through CERIG's academic journal."
+            ],
+            presSubtitle2: "Status & Contacts", statusText: "CERIG operates under the Ministry of Higher Education and Scientific Research. It offers Bachelor's and Master's degrees and integrates digital learning through its dedicated e‑learning room.",
+            siègeLabel: "Headquarters:", adresseText: "Agbato, Akpakpa, 3rd Arrondissement of Cotonou, Littoral Department",
+            geoCoordsLabel: "Geographic coordinates:",
+            clickToMapText: "Click to view on Google Maps",
+            studentStatusLabel: "Student status:",
+            inscriptionText: "Free enrollment regardless of nationality, race, gender, or religion. Registered students have rights and duties. To register, come to the secretariat in Agbato.",
+            admissionMention: "Admission requirements", admissionDetails: "Bachelor's cycle: Baccalaureate or equivalent.\nMaster's cycle: Bachelor's degree, Master's or equivalent (file review or internal test). Sponsorship available.",
+            engagementTitle: "Digital Commitment & Faculty Responsibilities", engagementText: "CERIG trainers are dedicated to teaching, research, and community service. They actively participate in exams, juries, thesis defenses, and academic life. The Center has a digital room to train learners for globalization challenges.",
+            footerSiteTitle: "INTERNATIONAL RELATIONS AND GEOSTRATEGY CENTER", footerDesc: "Expertise in peace, security, and geopolitical intelligence. Official partner of POTI & KAIPTC.",
+            footerCol1Title: "Official Contacts", footerCol2Title: "FAQ & SEO", faqLink1: "How to apply?", faqLink2: "Recognized certificates?", faqLink3: "Free online courses?", faqLink4: "Admission criteria", footerSeo: "<i class='fas fa-chart-simple me-1'></i> SEO: CERIG, international relations Benin, geostrategy training Cotonou", footerCopyright: "&copy; 2026 CERIG - All rights reserved."
+        }
+    };
+    
+    function applyLanguage(lang) {
+        const data = dictionary[lang];
+        // Navigation
+        document.querySelectorAll('.nav-link-custom').forEach(link => { let key = link.getAttribute('data-nav'); if(data.nav[key]) link.innerHTML = data.nav[key]; });
+        document.getElementById('navSiteName').innerHTML = data.navSiteName;
+        document.getElementById('heroTitle').innerText = data.heroTitle; document.getElementById('heroSubtitle').innerText = data.heroSubtitle;
+        document.getElementById('presBadge').innerText = data.presBadge; document.getElementById('presMainTitle').querySelector('span').innerText = data.presMainTitle;
+        document.getElementById('presSubtitle1').innerHTML = '<i class="fas fa-flag-checkered me-2" style="color: var(--vert);"></i> '+data.presSubtitle1;
+        document.getElementById('presDesc1').innerText = data.presDesc1;
+        document.getElementById('attrTitle').innerHTML = '<i class="fas fa-chalkboard-user me-2"></i> '+data.attrTitle;
+        // Missions list
+        const missionList = document.getElementById('missionsList');
+        missionList.innerHTML = '';
+        data.missions.forEach(m => { let li = document.createElement('li'); li.innerHTML = '<i class="fas fa-graduation-cap"></i> <span>'+m+'</span>'; missionList.appendChild(li); });
+        document.getElementById('presSubtitle2').innerHTML = '<i class="fas fa-map-pin me-2" style="color: var(--vert);"></i> '+data.presSubtitle2;
+        document.getElementById('statusText').innerText = data.statusText;
+        document.getElementById('siègeLabel').innerText = data.siègeLabel; 
+        document.getElementById('adresseText').innerText = data.adresseText;
+        // Nouveaux éléments traduits
+        document.getElementById('geoCoordsLabel').innerText = data.geoCoordsLabel;
+        document.getElementById('clickToMapText').innerText = data.clickToMapText;
+        document.getElementById('studentStatusLabel').innerHTML = data.studentStatusLabel;
+        document.getElementById('inscriptionText').innerHTML = '<strong id="studentStatusLabel">'+data.studentStatusLabel+'</strong> '+data.inscriptionText;
+        document.getElementById('admissionMention').innerHTML = '<i class="fas fa-door-open"></i> '+data.admissionMention;
+        document.getElementById('admissionDetails').innerHTML = data.admissionDetails.replace(/\n/g,'<br>');
+        document.getElementById('engagementTitle').innerText = data.engagementTitle; 
+        document.getElementById('engagementText').innerText = data.engagementText;
+        document.getElementById('footerSiteTitle').innerText = data.footerSiteTitle; 
+        document.getElementById('footerDesc').innerText = data.footerDesc;
+        document.getElementById('footerCol1Title').innerText = data.footerCol1Title; 
+        document.getElementById('footerCol2Title').innerText = data.footerCol2Title;
+        document.getElementById('faqLink1').innerText = data.faqLink1; 
+        document.getElementById('faqLink2').innerText = data.faqLink2;
+        document.getElementById('faqLink3').innerText = data.faqLink3; 
+        document.getElementById('faqLink4').innerText = data.faqLink4;
+        document.getElementById('footerSeo').innerHTML = data.footerSeo; 
+        document.getElementById('footerCopyright').innerHTML = data.footerCopyright;
+    }
+    
+    document.getElementById('translateFrBtn').addEventListener('click', function(){ document.getElementById('translateEnBtn').classList.remove('active'); this.classList.add('active'); applyLanguage('fr'); });
+    document.getElementById('translateEnBtn').addEventListener('click', function(){ document.getElementById('translateFrBtn').classList.remove('active'); this.classList.add('active'); applyLanguage('en'); });
+    
+    // Animation au scroll avec IntersectionObserver
+    const revealElements = document.querySelectorAll('.scroll-reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    
+    revealElements.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
